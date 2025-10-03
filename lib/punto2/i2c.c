@@ -31,17 +31,22 @@ void i2c_start(I2C_TypeDef* I2Cx){
     I2Cx->CR1|=I2C_CR1_START;
 }
 void i2c_stop(I2C_TypeDef* I2Cx){
-
+    while(!(I2Cx->SR1 & I2C_SR1_STOPF));
+    I2Cx->CR1|=I2C_CR1_STOP;
 }
 void i2c_send_direccion(I2C_TypeDef* I2Cx,char direccion){
-
+    while(!(I2Cx->SR1 & I2C_SR1_ADDR));
+    I2Cx->DR = direccion;
 }
 void i2c_send_byte(I2C_TypeDef* I2Cx, char dato){
-
+    while(!(I2Cx->SR1 & I2C_SR1_TXE));
+    I2Cx->DR = dato;
 }
 char i2c_recibir_byte_ack(I2C_TypeDef* I2Cx){
-
+    while(!(I2Cx->SR1 & I2C_SR1_RXNE));
+    I2Cx->CR1|=I2C_CR1_ACK;
+    return I2Cx->DR;
 }
 char i2c_recibir_byte_nack(I2C_TypeDef* I2Cx){
-
+    
 }
